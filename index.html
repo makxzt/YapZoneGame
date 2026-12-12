@@ -6,6 +6,15 @@
     <title>YapZone Game</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        /* Добавляем стиль для сетки кнопок */
+        .menu-grid-bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+    </style>
 </head>
 <body>
 
@@ -28,19 +37,27 @@
                 </div>
             </a>
 
-            <!-- Блок с игрой и лидерами -->
-            <div class="middle-block">
-                <!-- Кнопка Играть (по центру, большая) -->
-                <a href="games.html" class="btn play-btn">
-                    <span class="icon" style="font-size: 50px; text-shadow: 0 0 20px rgba(255,255,255,0.5);">🎮</span>
-                    <span class="text" style="font-size: 28px; margin-top: 15px; letter-spacing: 2px;">ИГРАТЬ</span>
+            <!-- Блок с игрой -->
+            <div class="middle-block" style="flex-grow: 0; margin-top: 15px; display: flex; flex-direction: column; gap: 15px;">
+                <!-- Кнопка Играть (большая) -->
+                <a href="games.html" class="btn play-btn" style="padding: 30px 20px;">
+                    <span class="icon" style="font-size: 40px; text-shadow: 0 0 20px rgba(255,255,255,0.5);">🎮</span>
+                    <span class="text" style="font-size: 24px; margin-top: 10px; letter-spacing: 2px;">ИГРАТЬ</span>
                 </a>
 
-                <!-- Кнопка Лидеры (снизу, квадратная) -->
-                <a href="leaderboard.html" class="btn square-btn">
-                    <span class="icon">🏆</span>
-                    <span class="text">ЛИДЕРЫ</span>
-                </a>
+                <!-- Нижний ряд: Лидеры и Магазин -->
+                <div class="menu-grid-bottom">
+                    <a href="leaderboard.html" class="btn square-btn" style="width: auto; height: auto; padding: 20px;">
+                        <span class="icon" style="font-size: 30px;">🏆</span>
+                        <span class="text" style="font-size: 14px; margin-top: 5px;">ЛИДЕРЫ</span>
+                    </a>
+                    
+                    <!-- НОВАЯ КНОПКА МАГАЗИНА -->
+                    <a href="shop.html" class="btn square-btn" style="width: auto; height: auto; padding: 20px; border-color: #bf953f; background: linear-gradient(145deg, rgba(191,149,63,0.1), rgba(20,20,20,0.9));">
+                        <span class="icon" style="font-size: 30px; text-shadow: 0 0 15px rgba(191,149,63,0.5);">🛒</span>
+                        <span class="text" style="font-size: 14px; margin-top: 5px; color: #ffd700;">МАГАЗИН</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -54,7 +71,7 @@
             document.getElementById('mini-avatar').innerText = player.name.charAt(0).toUpperCase();
         });
 
-        // === АНИМАЦИЯ ЧАСТИЦ ===
+        // Анимация частиц
         const canvas = document.getElementById('particles-bg');
         const ctx = canvas.getContext('2d');
         let particles = [];
