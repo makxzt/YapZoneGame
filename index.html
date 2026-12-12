@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YapZone Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+    <!-- Фон с частицами -->
+    <canvas id="particles-bg"></canvas>
+
+    <!-- Основной контент -->
+    <div class="main-content">
+        <div class="header">
+            <h1 style="font-size: 28px; color: #e0e0e0; letter-spacing: 2px;">YAPZONE</h1>
+        </div>
+
+        <div class="container">
+            <!-- Профиль (сверху) -->
+            <a href="profile.html" class="btn profile-btn">
+                <div class="avatar" id="mini-avatar">?</div>
+                <div style="text-align: left;">
+                    <div style="font-size: 12px; color: #aaa; text-transform: uppercase; letter-spacing: 1px;">Твой профиль</div>
+                    <div id="mini-name" style="font-size: 20px;">Загрузка...</div>
+                </div>
+            </a>
+
+            <!-- Блок с игрой и лидерами -->
+            <div class="middle-block">
+                <!-- Кнопка Играть (по центру, большая) -->
+                <a href="games.html" class="btn play-btn">
+                    <span class="icon" style="font-size: 50px; text-shadow: 0 0 20px rgba(255,255,255,0.5);">🎮</span>
+                    <span class="text" style="font-size: 28px; margin-top: 15px; letter-spacing: 2px;">ИГРАТЬ</span>
+                </a>
+
+                <!-- Кнопка Лидеры (снизу, квадратная) -->
+                <a href="leaderboard.html" class="btn square-btn">
+                    <span class="icon">🏆</span>
+                    <span class="text">ЛИДЕРЫ</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Загрузка профиля
+        document.addEventListener('DOMContentLoaded', () => {
+            const player = getPlayerInfo();
+            document.getElementById('mini-name').innerText = player.name;
+            document.getElementById('mini-avatar').innerText = player.name.charAt(0).toUpperCase();
+        });
+
+        // === АНИМАЦИЯ ЧАСТИЦ ===
+        const canvas = document.getElementById('particles-bg');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(200, 200, 200, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 100; i++) particles.push(new Particle());
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+</body>
+</html>

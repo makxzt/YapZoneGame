@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лидеры - YapZone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            background: rgba(40, 40, 40, 0.8);
+            border: 1px solid #444;
+            color: #aaa;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .tab-btn.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-color: #fff;
+        }
+        
+        .game-select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(40, 40, 40, 0.8);
+            border: 1px solid #444;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            outline: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px top 50%;
+            background-size: 12px auto;
+        }
+        
+        .leader-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(40, 40, 40, 0.6);
+            border: 1px solid #333;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: 0.2s;
+        }
+        .leader-item:hover {
+            background: rgba(60, 60, 60, 0.8);
+        }
+        .leader-item.top-1 { border-color: #ffd700; background: rgba(255, 215, 0, 0.1); }
+        .leader-item.top-2 { border-color: #c0c0c0; background: rgba(192, 192, 192, 0.1); }
+        .leader-item.top-3 { border-color: #cd7f32; background: rgba(205, 127, 50, 0.1); }
+        
+        .rank { font-size: 18px; font-weight: bold; color: #777; width: 30px; }
+        .name { flex-grow: 1; font-size: 18px; font-weight: bold; color: #fff; margin-left: 10px; }
+        .value { font-size: 20px; font-weight: bold; color: #38bdf8; }
+        
+        .loader { text-align: center; color: #aaa; margin-top: 20px; }
+    </style>
+</head>
+<body style="overflow-y: auto;">
+
+    <div class="main-content">
+        <div class="header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <a href="index.html" class="back-btn" style="background: rgba(40,40,40,0.8); padding: 10px 15px; border-radius: 10px; color: white; text-decoration: none; border: 1px solid #444;">← Назад</a>
+            <h2 style="color: #e0e0e0; letter-spacing: 2px;">ЛИДЕРБОРД</h2>
+            <div style="width: 60px;"></div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-time" onclick="switchTab('time')">⏱ По времени</button>
+            <button class="tab-btn" id="tab-score" onclick="switchTab('score')">🏆 По очкам</button>
+        </div>
+
+        <!-- Выбор игры -->
+        <select id="game-select" class="game-select" style="display: none;" onchange="loadLeaderboard()">
+            <option value="dodge">Игра: Уклонение</option>
+            <option value="clicks">Игра: Космический кликер</option>
+        </select>
+
+        <div id="leaderboard-list" style="margin-top: 20px;">
+            <div class="loader">Загрузка данных...</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let currentTab = 'time';
+        let allUsersData = [];
+
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            document.getElementById('tab-time').classList.remove('active');
+            document.getElementById('tab-score').classList.remove('active');
+            
+            if (tab === 'time') {
+                document.getElementById('tab-time').classList.add('active');
+                document.getElementById('game-select').style.display = 'none';
+            } else {
+                document.getElementById('tab-score').classList.add('active');
+                document.getElementById('game-select').style.display = 'block';
+            }
+            
+            renderLeaderboard();
+        }
+
+        async function loadLeaderboard() {
+            const listContainer = document.getElementById('leaderboard-list');
+            listContainer.innerHTML = '<div class="loader">Загрузка...</div>';
+
+            try {
+                const res = await fetch(`${DB_USERS_URL}.json`);
+                const data = await res.json();
+
+                if (!data) {
+                    listContainer.innerHTML = '<div class="loader">Пока нет рекордов</div>';
+                    return;
+                }
+
+                allUsersData = Object.values(data).filter(user => 
+                    user.name && !user.name.startsWith('guest_') && user.name !== 'Гость'
+                );
+
+                renderLeaderboard();
+
+            } catch (e) {
+                console.error(e);
+                listContainer.innerHTML = '<div class="loader" style="color: #ef4444;">Ошибка загрузки</div>';
+            }
+        }
+
+        function renderLeaderboard() {
+            const listContainer = document.getElementById('leaderboard-list');
+            listContainer.innerHTML = '';
+
+            let users = [...allUsersData];
+
+            if (currentTab === 'time') {
+                users.sort((a, b) => (b.totalTime || 0) - (a.totalTime || 0));
+            } else {
+                const selectedGame = document.getElementById('game-select').value;
+                users.sort((a, b) => {
+                    let scoreA = (a.games && a.games[selectedGame]) ? a.games[selectedGame] : 0;
+                    let scoreB = (b.games && b.games[selectedGame]) ? b.games[selectedGame] : 0;
+                    return scoreB - scoreA;
+                });
+            }
+
+            users = users.slice(0, 10);
+            let hasData = false;
+
+            users.forEach((user, index) => {
+                let val = 0;
+                let valText = "";
+
+                if (currentTab === 'time') {
+                    val = user.totalTime || 0;
+                    if (val === 0) return;
+                    
+                    let mins = Math.floor(val / 60);
+                    let secs = val % 60;
+                    valText = mins > 0 ? `${mins} мин ${secs} сек` : `${secs} сек`;
+                } else {
+                    const selectedGame = document.getElementById('game-select').value;
+                    val = (user.games && user.games[selectedGame]) ? user.games[selectedGame] : 0;
+                    if (val === 0) return;
+                    valText = `${val} очк.`;
+                }
+
+                hasData = true;
+
+                const div = document.createElement('div');
+                div.className = `leader-item ${index === 0 ? 'top-1' : index === 1 ? 'top-2' : index === 2 ? 'top-3' : ''}`;
+                
+                div.innerHTML = `
+                    <div class="rank">#${index + 1}</div>
+                    <div class="name">${user.name}</div>
+                    <div class="value">${valText}</div>
+                `;
+                listContainer.appendChild(div);
+            });
+
+            if (!hasData) {
+                listContainer.innerHTML = '<div class="loader">Пока нет рекордов в этой категории</div>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadLeaderboard();
+        });
+    </script>
+</body>
+</html>
