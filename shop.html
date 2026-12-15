@@ -30,71 +30,66 @@
             <div style="width: 60px;"></div>
         </div>
 
-        <!-- Двойной баланс -->
         <div class="balance-container">
             <div class="balance-box gold">
                 <div class="balance-title">
-                    <img src="images/star.gif" alt="Очки" class="icon-img" onerror="imgError(this, '🌟')"> Очки
+                    <img src="star.gif" alt="Очки" class="icon-img" onerror="imgError(this, '🌟')"> Очки
                 </div>
                 <div class="balance-value" id="score-display">0</div>
             </div>
             <div class="balance-box silver">
                 <div class="balance-title">
-                    <img src="images/coin.gif" alt="Серебро" class="icon-img" onerror="imgError(this, '⚙️')"> Серебро
+                    <img src="coin.gif" alt="Серебро" class="icon-img" onerror="imgError(this, '⚙️')"> Серебро
                 </div>
                 <div class="balance-value" id="silver-display">0</div>
             </div>
         </div>
 
-        <!-- Обменник -->
         <div class="exchange-section">
             <div class="exchange-title">Обменник</div>
             <div class="exchange-row">
                 <button class="exchange-btn" onclick="openExchangeModal('toSilver')">
                     <div class="btn-top">
-                        <img src="images/star.gif" class="icon-img-sm" onerror="imgError(this, '🌟')"> 
+                        <img src="star.gif" class="icon-img-sm" onerror="imgError(this, '🌟')"> 
                         <span class="arrow">➔</span> 
-                        <img src="images/coin.gif" class="icon-img-sm" onerror="imgError(this, '⚙️')">
+                        <img src="coin.gif" class="icon-img-sm" onerror="imgError(this, '⚙️')">
                     </div>
                     <div class="btn-bottom">Купить серебро</div>
                 </button>
                 <button class="exchange-btn" onclick="openExchangeModal('toScore')">
                     <div class="btn-top">
-                        <img src="images/coin.gif" class="icon-img-sm" onerror="imgError(this, '⚙️')"> 
+                        <img src="coin.gif" class="icon-img-sm" onerror="imgError(this, '⚙️')"> 
                         <span class="arrow">➔</span> 
-                        <img src="images/star.gif" class="icon-img-sm" onerror="imgError(this, '🌟')">
+                        <img src="star.gif" class="icon-img-sm" onerror="imgError(this, '🌟')">
                     </div>
                     <div class="btn-bottom">Продать серебро</div>
                 </button>
             </div>
         </div>
 
-        <!-- Промокод -->
         <div class="promo-section">
             <h2>🎁 Промокод</h2>
             <p>Введи секретный код и получи бонус!</p>
             <button class="promo-btn" onclick="openPromoModal()">Ввести промокод</button>
         </div>
 
-        <!-- Кейсы -->
         <div class="cases-section">
             <div class="exchange-title" style="text-align: left; margin-bottom: 15px; padding-left: 5px;">Кейсы</div>
             <div class="case-card" onclick="openCaseBuyModal()">
                 <div class="case-icon-wrapper">
-                    <img src="images/case.png" class="case-icon" onerror="this.style.display='none'">
+                    <img src="case.png" class="case-icon" onerror="this.style.display='none'">
                 </div>
                 <div class="case-info">
                     <div class="case-name">Серебряный кейс</div>
                     <div class="case-desc">Внутри от 25 до 500 серебра!</div>
                 </div>
                 <div class="case-price">
-                    100 <img src="images/coin.gif" onerror="imgError(this, '⚙️')" class="icon-img" style="width: 16px; height: 16px;">
+                    100 <img src="coin.gif" onerror="imgError(this, '⚙️')" class="icon-img" style="width: 16px; height: 16px;">
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Модалка Обмена -->
     <div class="modal-overlay" id="exchange-modal">
         <div class="modal-content">
             <h3 id="exchange-modal-title">Обмен</h3>
@@ -106,7 +101,6 @@
         </div>
     </div>
 
-    <!-- Модалка Промокода -->
     <div class="modal-overlay" id="promo-modal">
         <div class="modal-content">
             <h3>Введи промокод</h3>
@@ -118,14 +112,13 @@
         </div>
     </div>
 
-    <!-- Модалка Покупки Кейса -->
     <div class="modal-overlay" id="case-buy-modal">
         <div class="modal-content">
             <h3>Серебряный кейс</h3>
             <div style="width: 100px; height: 100px; margin: 20px auto; display: flex; justify-content: center; align-items: center;">
-                <img src="images/case.png" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display='none'">
+                <img src="case.png" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display='none'">
             </div>
-            <p style="color: #aaa; margin-bottom: 25px;">Купить кейс за 100 <img src="images/coin.gif" onerror="imgError(this, '⚙️')" class="icon-img" style="width: 16px; height: 16px;">?</p>
+            <p style="color: #aaa; margin-bottom: 25px;">Купить кейс за 100 <img src="coin.gif" onerror="imgError(this, '⚙️')" class="icon-img" style="width: 16px; height: 16px;">?</p>
             <div class="modal-actions">
                 <button class="modal-btn btn-cancel" onclick="closeCaseBuyModal()">Отмена</button>
                 <button class="modal-btn btn-submit" onclick="buyCase()">Купить</button>

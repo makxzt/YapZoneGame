@@ -1,17 +1,14 @@
-// inventory.js — отвечает за отображение инвентаря
-
 let myPlayer = getPlayerInfo();
 let currentInventory = {};
 
 const ITEMS_DB = {
-    'silver_case': { name: 'Серебряный кейс', icon: 'images/case.png' }, 
-    'crystal': { name: 'Серебряный кристалл', icon: 'images/crystal.png' },
-    'rocket': { name: 'Космическая ракета', icon: 'images/rocket.png' },
-    'crown': { name: 'Золотая корона', icon: 'images/crown.png' },
-    'dragon': { name: 'Дракон', icon: 'images/dragon.png' }
+    'silver_case': { name: 'Серебряный кейс', icon: 'case.png' }, 
+    'crystal': { name: 'Серебряный кристалл', icon: 'crystal.png' },
+    'rocket': { name: 'Космическая ракета', icon: 'rocket.png' },
+    'crown': { name: 'Золотая корона', icon: 'crown.png' },
+    'dragon': { name: 'Дракон', icon: 'dragon.png' }
 };
 
-// Фон
 const canvas = document.getElementById('particles-bg');
 const ctx = canvas.getContext('2d');
 let particles = [];
