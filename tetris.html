@@ -15,6 +15,7 @@
             justify-content: center;
             align-items: center;
             height: 100vh;
+            height: 100dvh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             user-select: none;
             touch-action: none;
@@ -25,6 +26,7 @@
             width: 100%;
             max-width: 500px;
             height: 100vh;
+            height: 100dvh;
             display: flex;
             flex-direction: column;
             background: radial-gradient(circle at center, #111 0%, #000 100%);
@@ -119,50 +121,45 @@
             align-items: center;
             justify-content: center;
             z-index: 20;
-            animation: fadeIn 0.5s ease-out;
+            animation: fadeIn 0.3s ease-out;
         }
 
-        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
         #game-over h1 {
             color: #ff4444;
-            font-size: 42px;
+            font-size: 36px;
             margin-bottom: 10px;
             text-shadow: 0 0 30px rgba(255,68,68,0.5);
-            letter-spacing: 2px;
         }
 
         .final-score-box {
             background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 215, 0, 0.3);
-            padding: 20px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 30px;
             border-radius: 20px;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             text-align: center;
-            box-shadow: 0 0 30px rgba(255, 215, 0, 0.1);
         }
 
-        .final-score-box p { margin: 0; color: #aaa; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; }
-        .final-score-box span { color: #ffd700; font-size: 56px; font-weight: bold; text-shadow: 0 0 20px rgba(255,215,0,0.5); }
+        .final-score-box p { margin: 0; color: #aaa; font-size: 14px; text-transform: uppercase; }
+        .final-score-box span { color: #fff; font-size: 40px; font-weight: bold; }
 
-        .btn-group { display: flex; flex-direction: column; gap: 15px; width: 80%; max-width: 280px; }
+        .btn-group { display: flex; flex-direction: column; gap: 12px; width: 80%; max-width: 260px; }
         .btn {
-            padding: 18px; border-radius: 15px; font-size: 20px; font-weight: bold;
+            padding: 15px; border-radius: 12px; font-size: 18px; font-weight: bold;
             text-decoration: none; text-align: center; text-transform: uppercase;
             transition: 0.2s; border: 1px solid transparent; cursor: pointer;
-            letter-spacing: 1px;
         }
-        .btn-retry { background: linear-gradient(135deg, #e0e0e0, #999); color: #000; box-shadow: 0 5px 15px rgba(255,255,255,0.2); }
-        .btn-retry:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255,255,255,0.4); }
+        .btn-retry { background: linear-gradient(135deg, #e0e0e0, #999); color: #000; }
         .btn-menu { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); }
-        .btn-menu:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
 
         .floating-score {
             position: absolute;
-            color: #ffd700;
-            font-size: 36px;
+            color: #fff;
+            font-size: 28px;
             font-weight: 900;
-            text-shadow: 0 0 20px rgba(255,215,0,0.8);
+            text-shadow: 0 0 15px rgba(255,255,255,0.8);
             pointer-events: none;
             animation: floatUp 1s ease-out forwards;
             z-index: 15;
@@ -171,17 +168,16 @@
         @keyframes floatUp {
             0% { transform: translateY(0) scale(0.5); opacity: 0; }
             20% { transform: translateY(-20px) scale(1.2); opacity: 1; }
-            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+            100% { transform: translateY(-80px) scale(1); opacity: 0; }
         }
 
         .particle {
             position: absolute;
-            width: 8px;
-            height: 8px;
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
             pointer-events: none;
             z-index: 14;
-            box-shadow: 0 0 10px #fff;
         }
     </style>
 </head>
@@ -200,7 +196,7 @@
             <div id="game-over">
                 <h1>GAME OVER</h1>
                 <div class="final-score-box">
-                    <p>Твой рекорд</p>
+                    <p>Твой счёт</p>
                     <span id="final-score">0</span>
                 </div>
                 <div class="btn-group">
@@ -254,9 +250,12 @@
             bgParticles = [];
             for (let i = 0; i < 40; i++) {
                 bgParticles.push({
-                    x: Math.random() * bgCanvas.width, y: Math.random() * bgCanvas.height,
-                    size: Math.random() * 2 + 1, speedX: Math.random() * 1 - 0.5,
-                    speedY: Math.random() * 1 - 0.5, opacity: Math.random() * 0.5 + 0.1
+                    x: Math.random() * bgCanvas.width,
+                    y: Math.random() * bgCanvas.height,
+                    size: Math.random() * 2 + 1,
+                    speedX: Math.random() * 1 - 0.5,
+                    speedY: Math.random() * 1 - 0.5,
+                    opacity: Math.random() * 0.5 + 0.1
                 });
             }
         }
@@ -264,11 +263,17 @@
         function animateBgParticles() {
             bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
             bgParticles.forEach(p => {
-                p.x += p.speedX; p.y += p.speedY;
-                if (p.x > bgCanvas.width) p.x = 0; if (p.x < 0) p.x = bgCanvas.width;
-                if (p.y > bgCanvas.height) p.y = 0; if (p.y < 0) p.y = bgCanvas.height;
+                p.x += p.speedX;
+                p.y += p.speedY;
+                if (p.x > bgCanvas.width) p.x = 0;
+                if (p.x < 0) p.x = bgCanvas.width;
+                if (p.y > bgCanvas.height) p.y = 0;
+                if (p.y < 0) p.y = bgCanvas.height;
+
                 bgCtx.fillStyle = `rgba(200, 200, 200, ${p.opacity})`;
-                bgCtx.beginPath(); bgCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); bgCtx.fill();
+                bgCtx.beginPath();
+                bgCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                bgCtx.fill();
             });
             requestAnimationFrame(animateBgParticles);
         }
@@ -277,16 +282,21 @@
             const wrapper = canvas.parentElement;
             const maxAvailableHeight = wrapper.clientHeight - 5;
             const maxAvailableWidth = wrapper.clientWidth - 5;
+
             BLOCK_SIZE = Math.floor(Math.min(maxAvailableHeight / ROWS, maxAvailableWidth / COLS));
             if (BLOCK_SIZE < 20) BLOCK_SIZE = 20;
+            
             canvas.width = COLS * BLOCK_SIZE;
             canvas.height = ROWS * BLOCK_SIZE;
+
             draw();
             initBgParticles();
         }
         window.addEventListener('resize', resizeCanvas);
 
-        function createBoard() { return Array.from({ length: ROWS }, () => Array(COLS).fill(null)); }
+        function createBoard() {
+            return Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+        }
 
         function getRandomShape() {
             const shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
@@ -294,33 +304,52 @@
             return { shape, color };
         }
 
+        // УМНАЯ ГЕНЕРАЦИЯ ФИГУР
         function generatePieces() {
-            currentPieces = [getRandomShape(), getRandomShape(), getRandomShape()];
+            let attempts = 0;
+            const maxAttempts = 50;
+
+            do {
+                currentPieces = [getRandomShape(), getRandomShape(), getRandomShape()];
+                attempts++;
+                if (canAnyPieceFit(currentPieces)) {
+                    break;
+                }
+            } while (attempts < maxAttempts);
+
             renderPiecesPanel();
-            // Если новые фигуры некуда ставить - конец
-            if (!canAnyPieceFit(currentPieces)) endGame();
+            checkGameOver();
         }
 
         function draw() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
+
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
             ctx.lineWidth = 1;
-            for (let i = 0; i <= COLS; i++) { ctx.beginPath(); ctx.moveTo(i * BLOCK_SIZE, 0); ctx.lineTo(i * BLOCK_SIZE, canvas.height); ctx.stroke(); }
-            for (let i = 0; i <= ROWS; i++) { ctx.beginPath(); ctx.moveTo(0, i * BLOCK_SIZE); ctx.lineTo(canvas.width, i * BLOCK_SIZE); ctx.stroke(); }
+            for (let i = 0; i <= COLS; i++) {
+                ctx.beginPath(); ctx.moveTo(i * BLOCK_SIZE, 0); ctx.lineTo(i * BLOCK_SIZE, canvas.height); ctx.stroke();
+            }
+            for (let i = 0; i <= ROWS; i++) {
+                ctx.beginPath(); ctx.moveTo(0, i * BLOCK_SIZE); ctx.lineTo(canvas.width, i * BLOCK_SIZE); ctx.stroke();
+            }
 
             for (let y = 0; y < ROWS; y++) {
                 for (let x = 0; x < COLS; x++) {
-                    if (board[y][x]) drawBlock(x * BLOCK_SIZE, y * BLOCK_SIZE, board[y][x]);
+                    if (board[y][x]) {
+                        drawBlock(x * BLOCK_SIZE, y * BLOCK_SIZE, board[y][x]);
+                    }
                 }
             }
 
             if (draggingPiece && hoverGrid.x !== -1 && hoverGrid.y !== -1) {
                 const shape = draggingPiece.shape;
                 const canPlace = canPlacePiece(shape, hoverGrid.x, hoverGrid.y);
+                
                 for (let y = 0; y < shape.length; y++) {
                     for (let x = 0; x < shape[y].length; x++) {
                         if (shape[y][x]) {
-                            const gx = hoverGrid.x + x, gy = hoverGrid.y + y;
+                            const gx = hoverGrid.x + x;
+                            const gy = hoverGrid.y + y;
                             if (gx >= 0 && gx < COLS && gy >= 0 && gy < ROWS) {
                                 ctx.fillStyle = canPlace ? 'rgba(255,255,255,0.2)' : 'rgba(255,0,0,0.2)';
                                 ctx.fillRect(gx * BLOCK_SIZE + 2, gy * BLOCK_SIZE + 2, BLOCK_SIZE - 4, BLOCK_SIZE - 4);
@@ -332,11 +361,23 @@
         }
 
         function drawBlock(x, y, baseColor) {
-            ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 5; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 2;
-            ctx.fillStyle = baseColor; ctx.fillRect(x + 2, y + 2, BLOCK_SIZE - 4, BLOCK_SIZE - 4);
-            ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.6)'; ctx.fillRect(x + 2, y + 2, BLOCK_SIZE - 4, 4);
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.4)'; ctx.fillRect(x + 2, y + BLOCK_SIZE - 6, BLOCK_SIZE - 4, 4);
+            ctx.shadowColor = 'rgba(0,0,0,0.8)';
+            ctx.shadowBlur = 5;
+            ctx.shadowOffsetX = 2;
+            ctx.shadowOffsetY = 2;
+
+            ctx.fillStyle = baseColor;
+            ctx.fillRect(x + 2, y + 2, BLOCK_SIZE - 4, BLOCK_SIZE - 4);
+            
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+            ctx.fillRect(x + 2, y + 2, BLOCK_SIZE - 4, 4);
+            
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+            ctx.fillRect(x + 2, y + BLOCK_SIZE - 6, BLOCK_SIZE - 4, 4);
         }
 
         function explodeVisual(coords) {
@@ -344,20 +385,33 @@
                 const rect = canvas.getBoundingClientRect();
                 const startX = rect.left + (coord.x * BLOCK_SIZE) + (BLOCK_SIZE / 2);
                 const startY = rect.top + (coord.y * BLOCK_SIZE) + (BLOCK_SIZE / 2);
+                
                 for (let i = 0; i < 4; i++) {
                     const particle = document.createElement('div');
                     particle.className = 'particle';
                     particle.style.backgroundColor = '#fff';
-                    particle.style.left = startX + 'px'; particle.style.top = startY + 'px';
+                    particle.style.left = startX + 'px';
+                    particle.style.top = startY + 'px';
                     document.body.appendChild(particle);
+
                     const angle = Math.random() * Math.PI * 2;
                     const velocity = 5 + Math.random() * 5;
-                    const vx = Math.cos(angle) * velocity, vy = Math.sin(angle) * velocity;
-                    let posX = startX, posY = startY, opacity = 1;
+                    const vx = Math.cos(angle) * velocity;
+                    const vy = Math.sin(angle) * velocity;
+
+                    let posX = startX;
+                    let posY = startY;
+                    let opacity = 1;
+
                     const animate = () => {
-                        posX += vx; posY += vy; opacity -= 0.02;
-                        particle.style.left = posX + 'px'; particle.style.top = posY + 'px'; particle.style.opacity = opacity;
-                        if (opacity > 0) requestAnimationFrame(animate); else particle.remove();
+                        posX += vx;
+                        posY += vy;
+                        opacity -= 0.02;
+                        particle.style.left = posX + 'px';
+                        particle.style.top = posY + 'px';
+                        particle.style.opacity = opacity;
+                        if (opacity > 0) requestAnimationFrame(animate);
+                        else particle.remove();
                     };
                     requestAnimationFrame(animate);
                 }
@@ -384,24 +438,33 @@
         piecesPanel.addEventListener('pointerdown', (e) => {
             const pieceEl = e.target.closest('.piece-item');
             if (!pieceEl) return;
+            
             const index = parseInt(pieceEl.dataset.index);
             if (isNaN(index) || !currentPieces[index]) return;
+
             draggingPiece = currentPieces[index];
             draggingPiece.index = index;
             activePointerId = e.pointerId;
+            
             createDragGhost(e.clientX, e.clientY);
             e.preventDefault();
         });
 
         document.addEventListener('pointermove', (e) => {
             if (!draggingPiece || e.pointerId !== activePointerId) return;
+
             moveDragGhost(e.clientX, e.clientY);
+
             const rect = canvas.getBoundingClientRect();
-            const x = e.clientX - rect.left, y = e.clientY - rect.top;
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
             if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
                 const shapeCenterX = draggingPiece.shape[0].length * BLOCK_SIZE / 2;
                 const shapeCenterY = draggingPiece.shape.length * BLOCK_SIZE / 2;
-                hoverGrid = { x: Math.round((x - shapeCenterX) / BLOCK_SIZE), y: Math.round((y - shapeCenterY) / BLOCK_SIZE) };
+                let gridX = Math.round((x - shapeCenterX) / BLOCK_SIZE);
+                let gridY = Math.round((y - shapeCenterY) / BLOCK_SIZE);
+                hoverGrid = { x: gridX, y: gridY };
             } else {
                 hoverGrid = { x: -1, y: -1 };
             }
@@ -410,7 +473,9 @@
 
         document.addEventListener('pointerup', (e) => {
             if (!draggingPiece || e.pointerId !== activePointerId) return;
+
             removeDragGhost();
+
             if (hoverGrid.x !== -1 && hoverGrid.y !== -1) {
                 if (canPlacePiece(draggingPiece.shape, hoverGrid.x, hoverGrid.y)) {
                     placePiece(draggingPiece, hoverGrid.x, hoverGrid.y);
@@ -420,12 +485,14 @@
                         generatePieces();
                     } else {
                         renderPiecesPanel();
-                        // ПРОВЕРКА ПОСЛЕ УСТАНОВКИ ФИГУРЫ
-                        if (!canAnyPieceFit(currentPieces)) endGame();
+                        checkGameOver();
                     }
                 }
             }
-            draggingPiece = null; hoverGrid = { x: -1, y: -1 }; activePointerId = null;
+
+            draggingPiece = null;
+            hoverGrid = { x: -1, y: -1 };
+            activePointerId = null;
             draw();
         });
 
@@ -433,33 +500,55 @@
         function createDragGhost(clientX, clientY) {
             removeDragGhost();
             ghostEl = document.createElement('div');
-            ghostEl.style.position = 'fixed'; ghostEl.style.pointerEvents = 'none'; ghostEl.style.zIndex = '1000';
-            ghostEl.style.opacity = '0.9'; ghostEl.style.transform = 'translate(-50%, -50%)';
-            const shape = draggingPiece.shape, bSize = 25;
-            ghostEl.style.width = (shape[0].length * bSize) + 'px'; ghostEl.style.height = (shape.length * bSize) + 'px';
+            ghostEl.style.position = 'fixed';
+            ghostEl.style.pointerEvents = 'none';
+            ghostEl.style.zIndex = '1000';
+            ghostEl.style.opacity = '0.9';
+            ghostEl.style.transform = 'translate(-50%, -50%)';
+            
+            const shape = draggingPiece.shape;
+            const bSize = 25;
+            
+            ghostEl.style.width = (shape[0].length * bSize) + 'px';
+            ghostEl.style.height = (shape.length * bSize) + 'px';
+
             for (let y = 0; y < shape.length; y++) {
                 for (let x = 0; x < shape[y].length; x++) {
                     if (shape[y][x]) {
                         const block = document.createElement('div');
-                        block.style.position = 'absolute'; block.style.left = (x * bSize) + 'px'; block.style.top = (y * bSize) + 'px';
-                        block.style.width = (bSize - 2) + 'px'; block.style.height = (bSize - 2) + 'px';
-                        block.style.backgroundColor = draggingPiece.color; block.style.borderRadius = '4px';
+                        block.style.position = 'absolute';
+                        block.style.left = (x * bSize) + 'px';
+                        block.style.top = (y * bSize) + 'px';
+                        block.style.width = (bSize - 2) + 'px';
+                        block.style.height = (bSize - 2) + 'px';
+                        block.style.backgroundColor = draggingPiece.color;
+                        block.style.borderRadius = '4px';
                         block.style.boxShadow = 'inset 0 2px 4px rgba(255,255,255,0.6), 0 0 10px rgba(255,255,255,0.3)';
                         ghostEl.appendChild(block);
                     }
                 }
             }
-            document.body.appendChild(ghostEl); moveDragGhost(clientX, clientY);
+            document.body.appendChild(ghostEl);
+            moveDragGhost(clientX, clientY);
         }
 
-        function moveDragGhost(clientX, clientY) { if (ghostEl) { ghostEl.style.left = clientX + 'px'; ghostEl.style.top = clientY + 'px'; } }
-        function removeDragGhost() { if (ghostEl) { ghostEl.remove(); ghostEl = null; } }
+        function moveDragGhost(clientX, clientY) {
+            if (ghostEl) {
+                ghostEl.style.left = clientX + 'px';
+                ghostEl.style.top = clientY + 'px';
+            }
+        }
+
+        function removeDragGhost() {
+            if (ghostEl) { ghostEl.remove(); ghostEl = null; }
+        }
 
         function canPlacePiece(shape, gx, gy) {
             for (let y = 0; y < shape.length; y++) {
                 for (let x = 0; x < shape[y].length; x++) {
                     if (shape[y][x]) {
-                        const px = gx + x, py = gy + y;
+                        const px = gx + x;
+                        const py = gy + y;
                         if (px < 0 || px >= COLS || py < 0 || py >= ROWS) return false;
                         if (board[py][px]) return false;
                     }
@@ -472,7 +561,9 @@
             const shape = piece.shape;
             for (let y = 0; y < shape.length; y++) {
                 for (let x = 0; x < shape[y].length; x++) {
-                    if (shape[y][x]) board[gy + y][gx + x] = piece.color;
+                    if (shape[y][x]) {
+                        board[gy + y][gx + x] = piece.color;
+                    }
                 }
             }
             checkLines();
@@ -480,19 +571,31 @@
         }
 
         function checkLines() {
-            let clearedCount = 0, linesToClear = [];
+            let clearedCount = 0;
+            let linesToClear = [];
+
             for (let y = 0; y < ROWS; y++) {
-                if (board[y].every(cell => cell !== null)) { for (let x = 0; x < COLS; x++) linesToClear.push({x, y}); clearedCount++; }
+                if (board[y].every(cell => cell !== null)) {
+                    for (let x = 0; x < COLS; x++) linesToClear.push({x, y});
+                    clearedCount++;
+                }
             }
+
             for (let x = 0; x < COLS; x++) {
                 let full = true;
-                for (let y = 0; y < ROWS; y++) { if (!board[y][x]) { full = false; break; } }
-                if (full) { for (let y = 0; y < ROWS; y++) linesToClear.push({x, y}); clearedCount++; }
+                for (let y = 0; y < ROWS; y++) {
+                    if (!board[y][x]) { full = false; break; }
+                }
+                if (full) {
+                    for (let y = 0; y < ROWS; y++) linesToClear.push({x, y});
+                    clearedCount++;
+                }
             }
 
             if (clearedCount > 0) {
                 explodeVisual(linesToClear);
                 linesToClear.forEach(coord => { board[coord.y][coord.x] = null; });
+                
                 const points = clearedCount * 10;
                 score += points;
                 document.getElementById('score').innerText = score;
@@ -505,42 +608,66 @@
             piecesPanel.innerHTML = '';
             currentPieces.forEach((piece, index) => {
                 if (!piece) {
-                    const div = document.createElement('div'); div.style.width = '70px'; div.style.height = '70px';
-                    piecesPanel.appendChild(div); return;
+                    const div = document.createElement('div');
+                    div.style.width = '70px';
+                    div.style.height = '70px';
+                    piecesPanel.appendChild(div);
+                    return;
                 }
+
                 const pieceEl = document.createElement('div');
-                pieceEl.className = 'piece-item'; pieceEl.dataset.index = index;
-                const inner = document.createElement('div'); inner.style.position = 'relative';
-                const shape = piece.shape, bSize = 16;
-                inner.style.width = (shape[0].length * bSize) + 'px'; inner.style.height = (shape.length * bSize) + 'px';
+                pieceEl.className = 'piece-item';
+                pieceEl.dataset.index = index;
+
+                const inner = document.createElement('div');
+                inner.style.position = 'relative';
+                
+                const shape = piece.shape;
+                const bSize = 16;
+                
+                inner.style.width = (shape[0].length * bSize) + 'px';
+                inner.style.height = (shape.length * bSize) + 'px';
+
                 for (let y = 0; y < shape.length; y++) {
                     for (let x = 0; x < shape[y].length; x++) {
                         if (shape[y][x]) {
                             const block = document.createElement('div');
-                            block.style.position = 'absolute'; block.style.left = (x * bSize) + 'px'; block.style.top = (y * bSize) + 'px';
-                            block.style.width = (bSize - 2) + 'px'; block.style.height = (bSize - 2) + 'px';
-                            block.style.backgroundColor = piece.color; block.style.borderRadius = '3px';
+                            block.style.position = 'absolute';
+                            block.style.left = (x * bSize) + 'px';
+                            block.style.top = (y * bSize) + 'px';
+                            block.style.width = (bSize - 2) + 'px';
+                            block.style.height = (bSize - 2) + 'px';
+                            block.style.backgroundColor = piece.color;
+                            block.style.borderRadius = '3px';
                             block.style.boxShadow = 'inset 0 1px 2px rgba(255,255,255,0.8), 0 0 5px rgba(255,255,255,0.3)';
                             inner.appendChild(block);
                         }
                     }
                 }
-                pieceEl.appendChild(inner); piecesPanel.appendChild(pieceEl);
+                pieceEl.appendChild(inner);
+                piecesPanel.appendChild(pieceEl);
             });
         }
 
-        // НОВАЯ ФУНКЦИЯ: Проверяет, влезает ли ХОТЬ ОДНА фигура из списка
         function canAnyPieceFit(pieces) {
             for (let piece of pieces) {
                 if (!piece) continue;
                 const shape = piece.shape;
                 for (let y = 0; y < ROWS; y++) {
                     for (let x = 0; x < COLS; x++) {
-                        if (canPlacePiece(shape, x, y)) return true;
+                        if (canPlacePiece(shape, x, y)) {
+                            return true;
+                        }
                     }
                 }
             }
             return false;
+        }
+
+        function checkGameOver() {
+            if (!canAnyPieceFit(currentPieces)) {
+                endGame();
+            }
         }
 
         function startGame() {
@@ -549,6 +676,7 @@
             gameState = 'playing';
             document.getElementById('score').innerText = score;
             document.getElementById('game-over').style.display = 'none';
+            
             resizeCanvas(); 
             generatePieces();
         }
@@ -572,10 +700,12 @@
             const data = await loadPlayerData(myPlayer.id);
             myStats = { ...myStats, ...data };
             if (!myStats.games) myStats.games = {};
+
             setInterval(() => {
                 myStats.totalTime = (myStats.totalTime || 0) + 10;
                 savePlayerData(myPlayer.id, myPlayer.name, myStats);
             }, 10000);
+
             initBgParticles();
             animateBgParticles();
             startGame();

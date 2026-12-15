@@ -7,55 +7,66 @@
     <link rel="stylesheet" href="style.css">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        /* Добавляем стиль для сетки кнопок */
         .menu-grid-bottom {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
             margin-top: 15px;
+        }
+
+        .animated-name {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+        @keyframes shine {
+            to { background-position: 200% center; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Фон с частицами -->
     <canvas id="particles-bg"></canvas>
 
-    <!-- Основной контент -->
     <div class="main-content">
         <div class="header">
             <h1 style="font-size: 28px; color: #e0e0e0; letter-spacing: 2px;">YAPZONE</h1>
         </div>
 
         <div class="container">
-            <!-- Профиль (сверху) -->
             <a href="profile.html" class="btn profile-btn">
                 <div class="avatar" id="mini-avatar">?</div>
                 <div style="text-align: left;">
                     <div style="font-size: 12px; color: #aaa; text-transform: uppercase; letter-spacing: 1px;">Твой профиль</div>
-                    <div id="mini-name" style="font-size: 20px;">Загрузка...</div>
+                    <div id="mini-name" class="animated-name">Загрузка...</div>
                 </div>
             </a>
 
-            <!-- Блок с игрой -->
             <div class="middle-block" style="flex-grow: 0; margin-top: 15px; display: flex; flex-direction: column; gap: 15px;">
-                <!-- Кнопка Играть (большая) -->
                 <a href="games.html" class="btn play-btn" style="padding: 30px 20px;">
                     <span class="icon" style="font-size: 40px; text-shadow: 0 0 20px rgba(255,255,255,0.5);">🎮</span>
                     <span class="text" style="font-size: 24px; margin-top: 10px; letter-spacing: 2px;">ИГРАТЬ</span>
                 </a>
 
-                <!-- Нижний ряд: Лидеры и Магазин -->
                 <div class="menu-grid-bottom">
-                    <a href="leaderboard.html" class="btn square-btn" style="width: auto; height: auto; padding: 20px;">
-                        <span class="icon" style="font-size: 30px;">🏆</span>
-                        <span class="text" style="font-size: 14px; margin-top: 5px;">ЛИДЕРЫ</span>
+                    <a href="leaderboard.html" class="btn square-btn" style="width: auto; height: auto; padding: 15px 5px;">
+                        <span class="icon" style="font-size: 24px;">🏆</span>
+                        <span class="text" style="font-size: 12px; margin-top: 5px;">ЛИДЕРЫ</span>
                     </a>
                     
-                    <!-- НОВАЯ КНОПКА МАГАЗИНА -->
-                    <a href="shop.html" class="btn square-btn" style="width: auto; height: auto; padding: 20px; border-color: #bf953f; background: linear-gradient(145deg, rgba(191,149,63,0.1), rgba(20,20,20,0.9));">
-                        <span class="icon" style="font-size: 30px; text-shadow: 0 0 15px rgba(191,149,63,0.5);">🛒</span>
-                        <span class="text" style="font-size: 14px; margin-top: 5px; color: #ffd700;">МАГАЗИН</span>
+                    <a href="inventory.html" class="btn square-btn" style="width: auto; height: auto; padding: 15px 5px; border-color: #38bdf8; background: linear-gradient(145deg, rgba(56,189,248,0.1), rgba(20,20,20,0.9));">
+                        <span class="icon" style="font-size: 24px; text-shadow: 0 0 15px rgba(56,189,248,0.5);">🎒</span>
+                        <span class="text" style="font-size: 12px; margin-top: 5px; color: #38bdf8;">ВЕЩИ</span>
+                    </a>
+
+                    <a href="shop.html" class="btn square-btn" style="width: auto; height: auto; padding: 15px 5px; border-color: #bf953f; background: linear-gradient(145deg, rgba(191,149,63,0.1), rgba(20,20,20,0.9));">
+                        <span class="icon" style="font-size: 24px; text-shadow: 0 0 15px rgba(191,149,63,0.5);">🛒</span>
+                        <span class="text" style="font-size: 12px; margin-top: 5px; color: #ffd700;">МАГАЗИН</span>
                     </a>
                 </div>
             </div>
@@ -64,14 +75,33 @@
 
     <script src="script.js"></script>
     <script>
-        // Загрузка профиля
-        document.addEventListener('DOMContentLoaded', () => {
+        const colorMap = {
+            'silver': 'linear-gradient(90deg, #e0e0e0, #888, #e0e0e0)',
+            'cyber': 'linear-gradient(90deg, #00f2fe, #4facfe, #00f2fe)',
+            'fire': 'linear-gradient(90deg, #f12711, #f5af19, #f12711)',
+            'toxic': 'linear-gradient(90deg, #11998e, #38ef7d, #11998e)',
+            'royal': 'linear-gradient(90deg, #8E2DE2, #4A00E0, #8E2DE2)',
+            'pink': 'linear-gradient(90deg, #ff0844, #ffb199, #ff0844)',
+            'rainbow': 'linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3, #ff0000)',
+            'gold': 'linear-gradient(90deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c, #bf953f)'
+        };
+
+        document.addEventListener('DOMContentLoaded', async () => {
             const player = getPlayerInfo();
-            document.getElementById('mini-name').innerText = player.name;
-            document.getElementById('mini-avatar').innerText = player.name.charAt(0).toUpperCase();
+            
+            const data = await loadPlayerData(player.id);
+            const savedName = data.name || player.name;
+            
+            document.getElementById('mini-avatar').innerText = savedName.charAt(0).toUpperCase();
+            const nameEl = document.getElementById('mini-name');
+            nameEl.innerText = savedName;
+
+            const colorId = data.color || 'silver';
+            nameEl.style.backgroundImage = colorMap[colorId] || colorMap['silver'];
+            nameEl.style.animationDuration = colorId === 'rainbow' ? '2s' : '3s';
         });
 
-        // Анимация частиц
+        // Анимация фона
         const canvas = document.getElementById('particles-bg');
         const ctx = canvas.getContext('2d');
         let particles = [];

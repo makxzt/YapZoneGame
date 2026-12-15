@@ -5,49 +5,222 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Выбор игры - YapZone</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            background: #0a0a0a;
+            color: #e0e0e0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #particles-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        .main-content {
+            width: 100%;
+            max-width: 500px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .main-content::-webkit-scrollbar { display: none; }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-back {
+            background: rgba(40,40,40,0.8);
+            padding: 10px 15px;
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            border: 1px solid #444;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .btn-back:hover { background: rgba(60,60,60,0.9); border-color: #888; }
+
+        .games-title {
+            font-size: 28px;
+            font-weight: 900;
+            text-align: center;
+            color: #e0e0e0;
+            text-shadow: 0 0 20px rgba(255,255,255,0.2);
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .game-card {
+            background: linear-gradient(145deg, #222, #111);
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 25px 15px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 150px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 60%);
+            animation: rotate 10s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .game-card:hover {
+            border-color: #bf953f;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(191, 149, 63, 0.25);
+        }
+
+        .game-icon {
+            font-size: 50px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.3));
+        }
+
+        .game-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .game-desc {
+            color: #aaa;
+            font-size: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Специальные цвета для некоторых карточек */
+        .game-card.dodge { border-color: rgba(56, 189, 248, 0.4); }
+        .game-card.clicker { border-color: rgba(241, 39, 17, 0.4); }
+        .game-card.blockblast { border-color: rgba(191, 149, 63, 0.4); }
+        .game-card.minesweeper { border-color: rgba(192, 192, 192, 0.4); }
+    </style>
 </head>
-<body style="overflow-y: auto;">
+<body>
+
+    <canvas id="particles-bg"></canvas>
+
     <div class="main-content">
-        <div class="header" style="display: flex; justify-content: space-between; align-items: center;">
-            <a href="index.html" class="back-btn" style="background: rgba(40,40,40,0.8); padding: 10px 15px; border-radius: 10px; color: white; text-decoration: none; border: 1px solid #444;">← Назад</a>
-            <h2 style="color: #e0e0e0;">Выбор игры</h2>
-            <div style="width: 60px;"></div>
+        <div class="header">
+            <a href="index.html" class="btn-back">← Назад</a>
+            <div style="width: 70px;"></div>
         </div>
 
-        <div class="container" style="margin-top: 20px; gap: 20px;">
+        <div class="games-title">ВЫБОР ИГРЫ</div>
+
+        <div class="games-grid">
             <!-- Игра 1: Уклонение -->
-            <a href="game.html" class="btn" style="flex-direction: column; padding: 30px 20px; text-align: center; border-color: #555;">
-                <div style="font-size: 50px; margin-bottom: 15px;">🟦</div>
-                <h3 style="font-size: 22px; margin-bottom: 5px; color: #fff;">Уклонение</h3>
-                <p style="color: #aaa; font-size: 14px;">Уворачивайся от шипов и ставь рекорды!</p>
+            <a href="game.html" class="game-card dodge">
+                <div class="game-icon">🟦</div>
+                <div class="game-name">Уклонение</div>
+                <div class="game-desc">Уворачивайся от шипов</div>
             </a>
-            
+
             <!-- Игра 2: Космический кликер -->
-            <a href="clicker.html" class="btn" style="flex-direction: column; padding: 30px 20px; text-align: center; border-color: #555;">
-                <div style="font-size: 50px; margin-bottom: 15px;">☄️</div>
-                <h3 style="font-size: 22px; margin-bottom: 5px; color: #fff;">Космический кликер</h3>
-                <p style="color: #aaa; font-size: 14px;">Уничтожай астероиды тапами за 30 секунд!</p>
+            <a href="clicker.html" class="game-card clicker">
+                <div class="game-icon">☄️</div>
+                <div class="game-name">Кликер</div>
+                <div class="game-desc">Уничтожай астероиды</div>
             </a>
-            
+
             <!-- Игра 3: Block Blast -->
-            <a href="tetris.html" class="btn" style="flex-direction: column; padding: 30px 20px; text-align: center; border-color: #555;">
-                <div style="font-size: 50px; margin-bottom: 15px;">🧩</div>
-                <h3 style="font-size: 22px; margin-bottom: 5px; color: #fff;">Block Blast</h3>
-                <p style="color: #aaa; font-size: 14px;">Собирай линии из серебристых блоков!</p>
+            <a href="tetris.html" class="game-card blockblast">
+                <div class="game-icon">🧩</div>
+                <div class="game-name">Block Blast</div>
+                <div class="game-desc">Собирай линии</div>
             </a>
-                        <!-- Игра 4: Сапер -->
-            <a href="minesweeper.html" class="btn" style="flex-direction: column; padding: 30px 20px; text-align: center; border-color: #555;">
-                <div style="font-size: 50px; margin-bottom: 15px;">💣</div>
-                <h3 style="font-size: 22px; margin-bottom: 5px; color: #fff;">Сапер</h3>
-                <p style="color: #aaa; font-size: 14px;">Разминируй серебряное поле и ставь рекорды!</p>
+
+            <!-- Игра 4: Сапер -->
+            <a href="minesweeper.html" class="game-card minesweeper">
+                <div class="game-icon">💣</div>
+                <div class="game-name">Сапер</div>
+                <div class="game-desc">Разминируй поле</div>
             </a>
-            <!-- Заглушка для будущих игр -->
-            <div class="btn" style="flex-direction: column; padding: 30px 20px; text-align: center; opacity: 0.5; cursor: not-allowed;">
-                <div style="font-size: 50px; margin-bottom: 15px;">🔒</div>
-                <h3 style="font-size: 22px; margin-bottom: 5px; color: #fff;">Скоро...</h3>
-                <p style="color: #aaa; font-size: 14px;">Новые игры уже в разработке</p>
-            </div>
         </div>
     </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Фон с частицами
+        const canvas = document.getElementById('particles-bg');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1; this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5; this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0; if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0; if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(200, 200, 200, ${this.opacity})`;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+        for (let i = 0; i < 80; i++) particles.push(new Particle());
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
 </body>
 </html>

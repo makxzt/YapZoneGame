@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инвентарь - YapZone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="inventory.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+    <canvas id="particles-bg"></canvas>
+
+    <div class="main-content">
+        <div class="header">
+            <a href="index.html" class="btn-back">← Назад</a>
+            <h2 style="color: #e0e0e0; letter-spacing: 2px; margin: 0;">ИНВЕНТАРЬ</h2>
+            <div style="width: 70px;"></div>
+        </div>
+
+        <div class="inventory-title">МОИ ПРЕДМЕТЫ</div>
+
+        <div class="inventory-grid" id="inventory-grid"></div>
+    </div>
+
+    <!-- Модалка Кейса -->
+    <div class="modal-overlay" id="case-open-modal">
+        <div class="modal-content">
+            <h3 id="case-modal-title">Открытие кейса</h3>
+
+            <!-- Рулетка CS:GO -->
+            <div class="case-container" id="case-container">
+                <div class="case-roll" id="case-roll"></div>
+            </div>
+
+            <button class="modal-btn" id="case-close-btn" onclick="closeCaseModal()" style="display: none;">Забрать</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="inventory.js"></script>
+    <script src="case.js"></script>
+</body>
+</html>

@@ -34,7 +34,9 @@
             position: relative;
             z-index: 1;
             overflow-y: auto;
+            scrollbar-width: none;
         }
+        .main-content::-webkit-scrollbar { display: none; }
 
         .profile-header {
             display: flex;
@@ -51,185 +53,96 @@
             position: relative;
         }
 
-        .avatar-container {
-            position: relative;
-            margin-bottom: 15px;
-        }
+        .avatar-container { position: relative; margin-bottom: 15px; }
 
         .avatar {
-            width: 90px;
-            height: 90px;
+            width: 90px; height: 90px;
             background: linear-gradient(135deg, #e0e0e0, #666);
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 40px;
-            font-weight: bold;
-            color: #121212;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px; font-weight: bold; color: #121212;
             box-shadow: 0 0 30px rgba(255,255,255,0.2);
             border: 3px solid #333;
         }
 
-        .username-container {
+        .username-row {
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
         .username {
-            font-size: 26px;
-            font-weight: 900;
-            letter-spacing: 1px;
-            background-size: 200% auto;
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shine 3s linear infinite;
+            font-size: 26px; font-weight: 900; letter-spacing: 1px;
+            background-size: 200% auto; background-clip: text; -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; animation: shine 3s linear infinite;
         }
+        @keyframes shine { to { background-position: 200% center; } }
 
-        @keyframes shine {
-            to { background-position: 200% center; }
-        }
-
-        .color-picker-btn {
-            background: rgba(255,255,255,0.1);
-            border: 1px solid #555;
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: 0.3s;
-            font-size: 14px;
-        }
-        .color-picker-btn:hover { background: rgba(255,255,255,0.2); transform: rotate(90deg); }
-
-        /* Новая золотая карточка счета */
-        .total-score-card {
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(30, 30, 30, 0.8));
-            border: 1px solid rgba(255, 215, 0, 0.4);
-            border-radius: 20px;
-            padding: 30px 25px;
-            text-align: center;
-            margin-bottom: 20px;
-            box-shadow: 0 0 40px rgba(255, 215, 0, 0.15), inset 0 0 20px rgba(255, 215, 0, 0.05);
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Блик на карточке */
-        .total-score-card::before {
-            content: '';
-            position: absolute;
-            top: -50%; left: -50%;
-            width: 200%; height: 200%;
-            background: radial-gradient(circle, rgba(255,215,0,0.15) 0%, transparent 60%);
-            animation: rotate 8s linear infinite;
-        }
-
-        @keyframes rotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .total-score-title {
-            color: #ffd700;
-            font-size: 16px;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 10px;
-            position: relative;
-            z-index: 1;
-            font-weight: bold;
-        }
-
-        .total-score-value {
-            font-size: 64px;
-            font-weight: 900;
+        .icon-btn {
+            background: rgba(255,255,255,0.1); border: 1px solid #555;
+            border-radius: 50%; width: 32px; height: 32px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: 0.3s; font-size: 14px;
             color: #fff;
-            text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 10px rgba(255, 255, 255, 0.5);
-            line-height: 1;
-            position: relative;
-            z-index: 1;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+        .icon-btn:hover { background: rgba(255,255,255,0.2); transform: scale(1.1); }
 
-        .stats-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            width: 100%;
-        }
+        .stats-panel { display: flex; flex-direction: column; gap: 12px; width: 100%; margin-bottom: 30px; }
 
         .stat-card {
-            background: rgba(30, 30, 30, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 18px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            backdrop-filter: blur(5px);
-            transition: 0.3s;
+            background: rgba(30, 30, 30, 0.6); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px; padding: 18px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            backdrop-filter: blur(5px); transition: 0.3s;
         }
         .stat-card:hover { background: rgba(40, 40, 40, 0.8); border-color: #666; }
-
         .stat-label { color: #aaa; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 10px;}
         .stat-value { color: #fff; font-size: 20px; font-weight: bold; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
 
-        /* Модальное окно выбора цвета */
+        .gifts-section { margin-top: 10px; margin-bottom: 40px; }
+        .section-title { font-size: 22px; font-weight: bold; color: #bf953f; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; text-align: center; text-shadow: 0 0 15px rgba(191, 149, 63, 0.4); }
+        .my-gifts-container { background: rgba(30, 30, 30, 0.4); border: 1px dashed rgba(255, 255, 255, 0.2); border-radius: 16px; padding: 30px 20px; text-align: center; color: #777; font-size: 16px; }
+
+        /* Модальные окна */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+            display: none; justify-content: center; align-items: center; z-index: 100;
+        }
+        .modal-overlay.open { display: flex; }
+
+        .modal-content {
+            background: #1a1a1a; border: 2px solid #bf953f; border-radius: 24px;
+            padding: 30px; width: 85%; max-width: 350px; text-align: center;
+            box-shadow: 0 0 50px rgba(191, 149, 63, 0.2);
+        }
+
+        .modal-content h3 { color: #fff; margin-bottom: 20px; font-size: 22px;}
+        .modal-input {
+            width: 100%; padding: 15px; background: rgba(0,0,0,0.5); border: 1px solid #444;
+            border-radius: 12px; color: #fff; font-size: 18px; text-align: center;
+            margin-bottom: 20px; outline: none; box-sizing: border-box;
+        }
+        .modal-input:focus { border-color: #bf953f; }
+        .modal-actions { display: flex; gap: 10px; }
+        .modal-btn { flex: 1; padding: 15px; border-radius: 12px; font-weight: bold; cursor: pointer; border: none; font-size: 16px; transition: 0.2s; }
+        .btn-cancel { background: #333; color: #fff; }
+        .btn-submit { background: linear-gradient(135deg, #bf953f, #aa771c); color: #000; }
+
         #color-modal {
-            position: fixed;
-            bottom: -100%;
-            left: 0;
-            width: 100%;
-            background: #1a1a1a;
-            border-top: 1px solid #333;
-            border-radius: 24px 24px 0 0;
-            padding: 25px;
-            box-shadow: 0 -10px 40px rgba(0,0,0,0.8);
+            position: fixed; bottom: -100%; left: 0; width: 100%;
+            background: #1a1a1a; border-top: 1px solid #333; border-radius: 24px 24px 0 0;
+            padding: 25px; box-shadow: 0 -10px 40px rgba(0,0,0,0.8);
             transition: bottom 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            z-index: 100; display: flex; flex-direction: column; align-items: center;
         }
         #color-modal.open { bottom: 0; }
-
         .modal-title { font-size: 20px; font-weight: bold; margin-bottom: 20px; color: #fff;}
-        
-        .colors-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
-            width: 100%;
-            margin-bottom: 20px;
-        }
-
-        .color-option {
-            height: 50px;
-            border-radius: 12px;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: 0.2s;
-        }
+        .colors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; width: 100%; margin-bottom: 20px; }
+        .color-option { height: 50px; border-radius: 12px; cursor: pointer; border: 2px solid transparent; transition: 0.2s; }
         .color-option:hover { transform: scale(1.1); }
         .color-option.selected { border-color: #fff; transform: scale(1.1); box-shadow: 0 0 15px rgba(255,255,255,0.5); }
-
-        .close-modal-btn {
-            background: #333;
-            color: #fff;
-            border: none;
-            padding: 15px;
-            width: 100%;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+        .close-modal-btn-full { background: #333; color: #fff; border: none; padding: 15px; width: 100%; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -245,37 +158,48 @@
             <div class="avatar-container">
                 <div class="avatar" id="avatar">?</div>
             </div>
-            <div class="username-container">
+            <div class="username-row">
                 <div class="username" id="username">Загрузка...</div>
-                <div class="color-picker-btn" onclick="toggleColorModal()">🎨</div>
+                <div class="icon-btn" onclick="openNickModal()" title="Сменить ник">✎</div>
+                <div class="icon-btn" onclick="toggleColorModal()" title="Цвет ника">🎨</div>
             </div>
         </div>
 
-        <!-- Карточка общих очков -->
-        <div class="total-score-card">
-            <div class="total-score-title">Очки</div>
-            <div class="total-score-value" id="stat-total-score">0</div>
-        </div>
-
-        <!-- Остальная статистика -->
         <div class="stats-panel">
             <div class="stat-card">
                 <div class="stat-label">⏱ Время на сайте</div>
                 <div class="stat-value" id="stat-time">0 сек</div>
             </div>
-            
             <div class="stat-card">
                 <div class="stat-label">🎮 Игр сыграно</div>
                 <div class="stat-value" id="stat-games">0</div>
             </div>
         </div>
+
+        <div class="gifts-section">
+            <div class="section-title">Мои подарки</div>
+            <div class="my-gifts-container" id="my-gifts">У вас пока нет подарков 🎁</div>
+        </div>
     </div>
 
-    <!-- Модальное окно цветов -->
+    <!-- Модалка смены ника -->
+    <div class="modal-overlay" id="nick-modal">
+        <div class="modal-content">
+            <h3>Сменить никнейм</h3>
+            <input type="text" id="nick-input" class="modal-input" placeholder="Новый ник" maxlength="15">
+            <div style="color: #bf953f; margin-bottom: 20px; font-weight: bold;">Цена: 50 серебра</div>
+            <div class="modal-actions">
+                <button class="modal-btn btn-cancel" onclick="closeNickModal()">Отмена</button>
+                <button class="modal-btn btn-submit" onclick="confirmNickChange()">Подтвердить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка цветов -->
     <div id="color-modal">
         <div class="modal-title">Выбери стиль ника</div>
         <div class="colors-grid" id="colors-grid"></div>
-        <button class="close-modal-btn" onclick="toggleColorModal()">Закрыть</button>
+        <button class="close-modal-btn-full" onclick="toggleColorModal()">Закрыть</button>
     </div>
 
     <script src="script.js"></script>
@@ -292,9 +216,10 @@
         ];
 
         let myPlayer = getPlayerInfo();
-        let myStats = { totalTime: 0, gamesPlayed: 0, totalScore: 0, games: {}, color: 'silver' };
+        let myStats = { totalTime: 0, gamesPlayed: 0, totalScore: 0, silver: 0, games: {}, color: 'silver' };
+        let currentName = myPlayer.name;
 
-        // Частицы фона
+        // Фон
         const canvas = document.getElementById('particles-bg');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -326,46 +251,28 @@
         }
         animateParticles();
 
-        // Анимация начисления очков
-        function animateScore(targetScore) {
-            const el = document.getElementById('stat-total-score');
-            let current = 0;
-            const duration = 1500; // 1.5 секунды
-            const startTime = performance.now();
-
-            function updateScore(currentTime) {
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                
-                // Плавное замедление к концу
-                const easeOut = 1 - Math.pow(1 - progress, 3);
-                current = Math.floor(easeOut * targetScore);
-                
-                el.innerText = current;
-
-                if (progress < 1) {
-                    requestAnimationFrame(updateScore);
-                } else {
-                    el.innerText = targetScore; // Гарантируем точное значение
-                }
-            }
-            requestAnimationFrame(updateScore);
-        }
-
         document.addEventListener('DOMContentLoaded', async () => {
-            document.getElementById('username').innerText = myPlayer.name;
-            document.getElementById('avatar').innerText = myPlayer.name.charAt(0).toUpperCase();
-
             const data = await loadPlayerData(myPlayer.id);
             myStats = { ...myStats, ...data };
-            if (!myStats.games) myStats.games = {};
+            
+            currentName = myStats.name || myPlayer.name;
+            
+            document.getElementById('username').innerText = currentName;
+            document.getElementById('avatar').innerText = currentName.charAt(0).toUpperCase();
 
             applyColor(myStats.color || 'silver');
-
-            // Запускаем анимацию счета
-            animateScore(myStats.totalScore || 0);
-
-            updateStatsUI();
+            
+            let secs = myStats.totalTime || 0;
+            let h = Math.floor(secs / 3600);
+            let m = Math.floor((secs % 3600) / 60);
+            let s = secs % 60;
+            let timeStr = "";
+            if (h > 0) timeStr += `${h} ч `;
+            if (m > 0 || h > 0) timeStr += `${m} мин `;
+            timeStr += `${s} сек`;
+            
+            document.getElementById('stat-time').innerText = timeStr;
+            document.getElementById('stat-games').innerText = myStats.gamesPlayed || 0;
 
             const grid = document.getElementById('colors-grid');
             NICK_COLORS.forEach(color => {
@@ -380,38 +287,62 @@
                     div.classList.add('selected');
                     myStats.color = color.id;
                     applyColor(color.id);
-                    savePlayerData(myPlayer.id, myPlayer.name, myStats);
+                    savePlayerData(myPlayer.id, currentName, myStats);
                 };
                 grid.appendChild(div);
             });
 
             setInterval(() => {
                 myStats.totalTime = (myStats.totalTime || 0) + 10;
-                updateStatsUI();
-                savePlayerData(myPlayer.id, myPlayer.name, myStats);
+                savePlayerData(myPlayer.id, currentName, myStats);
             }, 10000);
         });
+
+        // Смена ника
+        function openNickModal() {
+            document.getElementById('nick-input').value = currentName;
+            document.getElementById('nick-modal').classList.add('open');
+            document.getElementById('nick-input').focus();
+        }
+
+        function closeNickModal() {
+            document.getElementById('nick-modal').classList.remove('open');
+        }
+
+        async function confirmNickChange() {
+            const newName = document.getElementById('nick-input').value.trim();
+            
+            if (newName.length < 2) {
+                alert('Ник должен быть минимум 2 символа!');
+                return;
+            }
+            if (newName === currentName) {
+                alert('Это твой текущий ник!');
+                return;
+            }
+            if ((Number(myStats.silver) || 0) < 50) {
+                alert('Недостаточно серебра! Нужно 50.');
+                return;
+            }
+
+            myStats.silver = Number(myStats.silver) - 50;
+            myStats.name = newName;
+            currentName = newName;
+            
+            await savePlayerData(myPlayer.id, newName, myStats);
+            
+            document.getElementById('username').innerText = newName;
+            document.getElementById('avatar').innerText = newName.charAt(0).toUpperCase();
+            
+            closeNickModal();
+            alert('Ник успешно изменен! Списано 50 серебра.');
+        }
 
         function applyColor(colorId) {
             const colorObj = NICK_COLORS.find(c => c.id === colorId) || NICK_COLORS[0];
             const el = document.getElementById('username');
             el.style.backgroundImage = colorObj.css;
             el.style.animationDuration = colorId === 'rainbow' ? '2s' : '3s';
-        }
-
-        function updateStatsUI() {
-            let secs = myStats.totalTime || 0;
-            let h = Math.floor(secs / 3600);
-            let m = Math.floor((secs % 3600) / 60);
-            let s = secs % 60;
-            
-            let timeStr = "";
-            if (h > 0) timeStr += `${h} ч `;
-            if (m > 0 || h > 0) timeStr += `${m} мин `;
-            timeStr += `${s} сек`;
-            
-            document.getElementById('stat-time').innerText = timeStr;
-            document.getElementById('stat-games').innerText = myStats.gamesPlayed || 0;
         }
 
         function toggleColorModal() {

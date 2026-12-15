@@ -5,246 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Магазин - YapZone</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shop.css">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        body {
-            background: #0a0a0a;
-            color: #e0e0e0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            overflow: hidden;
+    <script>
+        function imgError(image, emoji) {
+            image.onerror = null; 
+            const span = document.createElement('span');
+            span.innerText = emoji;
+            span.style.fontSize = '20px';
+            span.style.display = 'inline-block';
+            span.style.verticalAlign = 'middle';
+            image.parentNode.replaceChild(span, image);
         }
-
-        #particles-bg {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            z-index: -1;
-            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
-        }
-
-        .main-content {
-            width: 100%;
-            max-width: 500px;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            padding: 20px;
-            position: relative;
-            z-index: 1;
-            overflow-y: auto;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-        }
-
-        .btn-back {
-            background: rgba(40,40,40,0.8);
-            padding: 10px 15px;
-            border-radius: 10px;
-            color: white;
-            text-decoration: none;
-            border: 1px solid #444;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-        .btn-back:hover { background: rgba(60,60,60,0.9); border-color: #888; }
-
-        .balance-card {
-            background: linear-gradient(135deg, rgba(191, 149, 63, 0.15), rgba(30, 30, 30, 0.8));
-            border: 1px solid rgba(191, 149, 63, 0.4);
-            border-radius: 20px;
-            padding: 25px;
-            text-align: center;
-            margin-bottom: 30px;
-            box-shadow: 0 0 30px rgba(191, 149, 63, 0.1);
-        }
-
-        .balance-title {
-            color: #bf953f;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-        }
-
-        .balance-value {
-            font-size: 52px;
-            font-weight: 900;
-            color: #fff;
-            text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
-        }
-
-        .promo-section {
-            background: rgba(30, 30, 30, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 30px 25px;
-            backdrop-filter: blur(10px);
-            text-align: center;
-        }
-
-        .promo-section h2 {
-            font-size: 22px;
-            margin-bottom: 10px;
-            color: #fff;
-        }
-        
-        .promo-section p {
-            color: #aaa;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        .promo-btn {
-            width: 100%;
-            padding: 18px;
-            background: linear-gradient(135deg, #bf953f, #aa771c);
-            color: #000;
-            border: none;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: 0.2s;
-            box-shadow: 0 5px 15px rgba(191, 149, 63, 0.3);
-        }
-        .promo-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(191, 149, 63, 0.5); }
-
-        /* Модальное окно ввода */
-        #promo-modal {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(8px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 100;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-        #promo-modal.open {
-            display: flex;
-            opacity: 1;
-        }
-
-        .modal-content {
-            background: #1a1a1a;
-            border: 2px solid #bf953f;
-            border-radius: 24px;
-            padding: 30px;
-            width: 85%;
-            max-width: 350px;
-            text-align: center;
-            box-shadow: 0 0 50px rgba(191, 149, 63, 0.2);
-            transform: scale(0.8);
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        #promo-modal.open .modal-content {
-            transform: scale(1);
-        }
-
-        .modal-content h3 { color: #fff; margin-bottom: 20px; font-size: 20px;}
-
-        .promo-input {
-            width: 100%;
-            padding: 15px;
-            background: rgba(0,0,0,0.5);
-            border: 1px solid #444;
-            border-radius: 12px;
-            color: #fff;
-            font-size: 18px;
-            text-align: center;
-            margin-bottom: 20px;
-            outline: none;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            box-sizing: border-box;
-        }
-        .promo-input:focus { border-color: #bf953f; box-shadow: 0 0 15px rgba(191, 149, 63, 0.3); }
-
-        .modal-actions { display: flex; gap: 10px; }
-        .modal-btn {
-            flex: 1; padding: 15px; border-radius: 12px; font-weight: bold; cursor: pointer; border: none; font-size: 16px;
-            transition: 0.2s;
-        }
-        .btn-cancel { background: #333; color: #fff; }
-        .btn-cancel:hover { background: #444; }
-        .btn-submit { background: linear-gradient(135deg, #bf953f, #aa771c); color: #000; }
-        .btn-submit:hover { transform: scale(1.02); }
-
-        /* Экран успеха */
-        #success-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.9);
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 200;
-            backdrop-filter: blur(10px);
-        }
-
-        .success-text {
-            color: #ffd700;
-            font-size: 48px;
-            font-weight: 900;
-            text-shadow: 0 0 40px #ffd700, 0 0 10px #fff;
-            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            letter-spacing: 2px;
-        }
-
-        .success-points {
-            color: #fff;
-            font-size: 32px;
-            margin-top: 10px;
-            font-weight: bold;
-            animation: slideUp 0.5s ease-out 0.3s both;
-        }
-
-        @keyframes popIn { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-        @keyframes slideUp { 0% { transform: translateY(30px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
-
-        /* Тосты (всплывающие сообщения) */
-        #toast {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: rgba(40, 40, 40, 0.95);
-            border: 1px solid #ff4444;
-            color: #fff;
-            padding: 15px 30px;
-            border-radius: 12px;
-            font-weight: bold;
-            box-shadow: 0 0 20px rgba(255, 68, 68, 0.3);
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 300;
-            pointer-events: none;
-        }
-        #toast.show { transform: translateX(-50%) translateY(0); }
-        #toast.success { border-color: #00ff88; box-shadow: 0 0 20px rgba(0, 255, 136, 0.3); }
-
-        /* Частицы */
-        .particle {
-            position: absolute;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 150;
-            box-shadow: 0 0 15px #ffd700;
-        }
-    </style>
+    </script>
 </head>
 <body>
 
@@ -253,172 +26,116 @@
     <div class="main-content">
         <div class="header">
             <a href="index.html" class="btn-back">← Назад</a>
-            <h2 style="color: #e0e0e0; letter-spacing: 2px;">МАГАЗИН</h2>
+            <h2 style="color: #e0e0e0; letter-spacing: 2px; margin: 0;">МАГАЗИН</h2>
             <div style="width: 60px;"></div>
         </div>
 
-        <div class="balance-card">
-            <div class="balance-title">Твой баланс</div>
-            <div class="balance-value" id="balance-display">0</div>
+        <!-- Двойной баланс -->
+        <div class="balance-container">
+            <div class="balance-box gold">
+                <div class="balance-title">
+                    <img src="images/star.gif" alt="Очки" class="icon-img" onerror="imgError(this, '🌟')"> Очки
+                </div>
+                <div class="balance-value" id="score-display">0</div>
+            </div>
+            <div class="balance-box silver">
+                <div class="balance-title">
+                    <img src="images/coin.gif" alt="Серебро" class="icon-img" onerror="imgError(this, '⚙️')"> Серебро
+                </div>
+                <div class="balance-value" id="silver-display">0</div>
+            </div>
         </div>
 
+        <!-- Обменник -->
+        <div class="exchange-section">
+            <div class="exchange-title">Обменник</div>
+            <div class="exchange-row">
+                <button class="exchange-btn" onclick="openExchangeModal('toSilver')">
+                    <div class="btn-top">
+                        <img src="images/star.gif" class="icon-img-sm" onerror="imgError(this, '🌟')"> 
+                        <span class="arrow">➔</span> 
+                        <img src="images/coin.gif" class="icon-img-sm" onerror="imgError(this, '⚙️')">
+                    </div>
+                    <div class="btn-bottom">Купить серебро</div>
+                </button>
+                <button class="exchange-btn" onclick="openExchangeModal('toScore')">
+                    <div class="btn-top">
+                        <img src="images/coin.gif" class="icon-img-sm" onerror="imgError(this, '⚙️')"> 
+                        <span class="arrow">➔</span> 
+                        <img src="images/star.gif" class="icon-img-sm" onerror="imgError(this, '🌟')">
+                    </div>
+                    <div class="btn-bottom">Продать серебро</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Промокод -->
         <div class="promo-section">
             <h2>🎁 Промокод</h2>
-            <p>Есть секретный код? Активируй его и получи бонус!</p>
-            <button class="promo-btn" onclick="openModal()">Ввести промокод</button>
+            <p>Введи секретный код и получи бонус!</p>
+            <button class="promo-btn" onclick="openPromoModal()">Ввести промокод</button>
+        </div>
+
+        <!-- Кейсы -->
+        <div class="cases-section">
+            <div class="exchange-title" style="text-align: left; margin-bottom: 15px; padding-left: 5px;">Кейсы</div>
+            <div class="case-card" onclick="openCaseBuyModal()">
+                <div class="case-icon-wrapper">
+                    <img src="images/case.png" class="case-icon" onerror="this.style.display='none'">
+                </div>
+                <div class="case-info">
+                    <div class="case-name">Серебряный кейс</div>
+                    <div class="case-desc">Внутри от 25 до 500 серебра!</div>
+                </div>
+                <div class="case-price">
+                    100 <img src="images/coin.gif" onerror="imgError(this, '⚙️')" class="icon-img" style="width: 16px; height: 16px;">
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- Модальное окно -->
-    <div id="promo-modal">
+    <!-- Модалка Обмена -->
+    <div class="modal-overlay" id="exchange-modal">
+        <div class="modal-content">
+            <h3 id="exchange-modal-title">Обмен</h3>
+            <input type="number" id="exchange-input" class="modal-input" placeholder="Количество" min="1">
+            <div class="modal-actions">
+                <button class="modal-btn btn-cancel" onclick="closeExchangeModal()">Отмена</button>
+                <button class="modal-btn btn-submit" onclick="confirmExchange()">Обменять</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка Промокода -->
+    <div class="modal-overlay" id="promo-modal">
         <div class="modal-content">
             <h3>Введи промокод</h3>
-            <input type="text" id="promo-input" class="promo-input" placeholder="XXXXX" autocomplete="off">
+            <input type="text" id="promo-input" class="modal-input" placeholder="XXXXX" autocomplete="off">
             <div class="modal-actions">
-                <button class="modal-btn btn-cancel" onclick="closeModal()">Отмена</button>
+                <button class="modal-btn btn-cancel" onclick="closePromoModal()">Отмена</button>
                 <button class="modal-btn btn-submit" onclick="checkPromo()">ОК</button>
             </div>
         </div>
     </div>
 
-    <!-- Оверлей успеха -->
-    <div id="success-overlay">
-        <div class="success-text">УСПЕХ!</div>
-        <div class="success-points">+10 000 очков</div>
+    <!-- Модалка Покупки Кейса -->
+    <div class="modal-overlay" id="case-buy-modal">
+        <div class="modal-content">
+            <h3>Серебряный кейс</h3>
+            <div style="width: 100px; height: 100px; margin: 20px auto; display: flex; justify-content: center; align-items: center;">
+                <img src="images/case.png" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display='none'">
+            </div>
+            <p style="color: #aaa; margin-bottom: 25px;">Купить кейс за 100 <img src="images/coin.gif" onerror="imgError(this, '⚙️')" class="icon-img" style="width: 16px; height: 16px;">?</p>
+            <div class="modal-actions">
+                <button class="modal-btn btn-cancel" onclick="closeCaseBuyModal()">Отмена</button>
+                <button class="modal-btn btn-submit" onclick="buyCase()">Купить</button>
+            </div>
+        </div>
     </div>
 
-    <!-- Тосты -->
-    <div id="toast">Неверный промокод</div>
+    <div id="toast">Сообщение</div>
 
     <script src="script.js"></script>
-    <script>
-        let myPlayer = getPlayerInfo();
-        let myStats = { totalTime: 0, gamesPlayed: 0, totalScore: 0, games: {}, usedPromos: {} };
-
-        // Фон
-        const canvas = document.getElementById('particles-bg');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 1; this.speedX = Math.random() * 1 - 0.5;
-                this.speedY = Math.random() * 1 - 0.5; this.opacity = Math.random() * 0.5 + 0.1;
-            }
-            update() {
-                this.x += this.speedX; this.y += this.speedY;
-                if (this.x > canvas.width) this.x = 0; if (this.x < 0) this.x = canvas.width;
-                if (this.y > canvas.height) this.y = 0; if (this.y < 0) this.y = canvas.height;
-            }
-            draw() {
-                ctx.fillStyle = `rgba(200, 200, 200, ${this.opacity})`;
-                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
-            }
-        }
-        for (let i = 0; i < 50; i++) particles.push(new Particle());
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
-
-        // Логика
-        document.addEventListener('DOMContentLoaded', async () => {
-            const data = await loadPlayerData(myPlayer.id);
-            myStats = { ...myStats, ...data };
-            if (!myStats.usedPromos) myStats.usedPromos = {};
-            document.getElementById('balance-display').innerText = myStats.totalScore || 0;
-        });
-
-        function openModal() {
-            document.getElementById('promo-modal').classList.add('open');
-            document.getElementById('promo-input').focus();
-        }
-
-        function closeModal() {
-            document.getElementById('promo-modal').classList.remove('open');
-            document.getElementById('promo-input').value = '';
-        }
-
-        async function checkPromo() {
-            const input = document.getElementById('promo-input').value.trim().toUpperCase();
-            const code = 'YAPZONE';
-            
-            if (input === code) {
-                if (myStats.usedPromos[code]) {
-                    closeModal();
-                    showToast('Ты уже использовал этот промокод!', false);
-                    return;
-                }
-
-                // Начисление
-                myStats.usedPromos[code] = true;
-                myStats.totalScore = (myStats.totalScore || 0) + 10000;
-                await savePlayerData(myPlayer.id, myPlayer.name, myStats);
-                
-                document.getElementById('balance-display').innerText = myStats.totalScore;
-                closeModal();
-                
-                // Красивая анимация
-                showSuccess();
-                createGoldenExplosion();
-            } else {
-                closeModal();
-                showToast('НЕВЕРНЫЙ ПРОМОКОД', false);
-            }
-        }
-
-        function showSuccess() {
-            const overlay = document.getElementById('success-overlay');
-            overlay.style.display = 'flex';
-            
-            // Убираем через 2.5 секунды
-            setTimeout(() => {
-                overlay.style.display = 'none';
-            }, 2500);
-        }
-
-        function showToast(text, isSuccess) {
-            const toast = document.getElementById('toast');
-            toast.innerText = text;
-            toast.className = `show ${isSuccess ? 'success' : ''}`;
-            
-            setTimeout(() => { toast.classList.remove('show'); }, 3000);
-        }
-
-        function createGoldenExplosion() {
-            const rect = document.getElementById('balance-display').getBoundingClientRect();
-            const startX = rect.left + rect.width / 2;
-            const startY = rect.top + rect.height / 2;
-
-            for (let i = 0; i < 60; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.backgroundColor = '#ffd700';
-                particle.style.left = startX + 'px'; particle.style.top = startY + 'px';
-                document.body.appendChild(particle);
-
-                const angle = Math.random() * Math.PI * 2;
-                const velocity = 5 + Math.random() * 10;
-                const vx = Math.cos(angle) * velocity;
-                const vy = Math.sin(angle) * velocity;
-                let posX = startX, posY = startY, opacity = 1;
-
-                const animate = () => {
-                    posX += vx; posY += vy; opacity -= 0.015;
-                    particle.style.left = posX + 'px'; particle.style.top = posY + 'px';
-                    particle.style.opacity = opacity;
-                    if (opacity > 0) requestAnimationFrame(animate);
-                    else particle.remove();
-                };
-                requestAnimationFrame(animate);
-            }
-        }
-    </script>
+    <script src="shop.js"></script>
 </body>
 </html>

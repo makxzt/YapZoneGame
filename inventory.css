@@ -1,0 +1,226 @@
+body {
+    background: #0a0a0a;
+    color: #e0e0e0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#particles-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: -1;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+}
+
+.main-content {
+    width: 100%;
+    max-width: 500px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.main-content::-webkit-scrollbar { display: none; }
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.btn-back {
+    background: rgba(40,40,40,0.8);
+    padding: 10px 15px;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #444;
+    font-weight: bold;
+    transition: 0.2s;
+}
+.btn-back:hover { background: rgba(60,60,60,0.9); border-color: #888; }
+
+.inventory-title {
+    font-size: 28px;
+    font-weight: 900;
+    text-align: center;
+    color: #e0e0e0;
+    text-shadow: 0 0 20px rgba(255,255,255,0.2);
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    width: 100%;
+}
+
+.inv-card {
+    background: linear-gradient(145deg, #222, #111);
+    border: 1px solid #333;
+    border-radius: 20px;
+    padding: 25px 15px;
+    text-align: center;
+    position: relative;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+    cursor: pointer;
+}
+
+.inv-card:hover {
+    border-color: #bf953f;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(191, 149, 63, 0.2);
+}
+
+.inv-icon {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 10px rgba(191, 149, 63, 0.5));
+}
+
+.inv-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.inv-count {
+    background: rgba(255,255,255,0.1);
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #bf953f;
+    font-weight: bold;
+}
+
+.empty-inventory {
+    grid-column: span 2;
+    background: rgba(30, 30, 30, 0.4);
+    border: 2px dashed #444;
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    color: #777;
+    font-size: 18px;
+}
+.empty-icon { font-size: 60px; margin-bottom: 15px; opacity: 0.5; }
+
+/* Модалка кейса */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.92); backdrop-filter: blur(10px);
+    display: none; justify-content: center; align-items: center; z-index: 100;
+}
+.modal-overlay.open { display: flex; }
+
+.modal-content {
+    background: linear-gradient(145deg, #1e1e1e, #121212);
+    border: 2px solid #666;
+    border-radius: 28px;
+    padding: 30px 25px; width: 90%; max-width: 400px; text-align: center;
+    box-shadow: 0 0 70px rgba(255, 255, 255, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-content h3 {
+    color: #fff; margin-bottom: 15px; font-size: 24px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+/* Рулетка CS:GO */
+.case-container {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border: 1px solid #444;
+}
+
+/* Серебристая полоска по центру */
+.case-container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    width: 3px; height: 100%;
+    background: linear-gradient(to bottom, transparent, #ffffff, transparent);
+    transform: translateX(-50%);
+    z-index: 10;
+    box-shadow: 0 0 20px #ffffff, 0 0 40px rgba(255, 255, 255, 0.5);
+}
+
+.case-roll {
+    display: flex;
+    gap: 12px;
+    position: absolute;
+    left: 0;
+    will-change: transform;
+}
+
+.roll-item {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, #2a2a2a, #151515);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 12px rgba(0,0,0,0.6);
+    border: 1px solid #444;
+}
+
+.roll-item img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+/* Стиль победителя, который оказался под полоской */
+.roll-item-win {
+    border-color: #fff !important;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.9), 0 0 60px rgba(255, 255, 255, 0.5) !important;
+    animation: winPulse 0.6s ease-in-out;
+}
+
+@keyframes winPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.modal-btn {
+    width: 100%; padding: 15px; border-radius: 14px; font-weight: bold; 
+    cursor: pointer; border: none; font-size: 16px; 
+    background: linear-gradient(135deg, #d4d4d4, #888);
+    color: #000;
+    transition: 0.2s;
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 3;
+}
+.modal-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(255, 255, 255, 0.4); }
