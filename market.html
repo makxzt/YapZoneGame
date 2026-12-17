@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маркетплейс - YapZone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="market.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+    <canvas id="particles-bg"></canvas>
+
+    <div class="main-content">
+        <div class="header">
+            <a href="index.html" class="btn-back">← Назад</a>
+            <h2 class="market-title">МАРКЕТПЛЕЙС</h2>
+            <div style="width: 70px;"></div>
+        </div>
+
+        <div class="market-balance">
+            <div class="balance-label">Твой баланс серебра</div>
+            <div class="balance-value">
+                <span id="market-silver">0</span>
+                <img src="coin.gif" class="coin-icon" onerror="this.style.display='none'">
+            </div>
+        </div>
+
+        <div class="filters-panel">
+            <div class="filter-group">
+                <label class="filter-label">Категория</label>
+                <select id="category-filter" class="filter-select" onchange="applyFilters()">
+                    <option value="all">Все</option>
+                    <option value="case">Кейсы</option>
+                    <option value="gift">Гифты</option>
+                    <option value="totem">Тотемы</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Редкость</label>
+                <select id="rarity-filter" class="filter-select" onchange="applyFilters()">
+                    <option value="all">Все</option>
+                    <option value="common">Обычный</option>
+                    <option value="rare">Редкий</option>
+                    <option value="epic">Эпик</option>
+                    <option value="legendary">Легендарный</option>
+                    <option value="mythic">Мифический</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Цена от</label>
+                <input type="number" id="price-min" class="filter-input" placeholder="0" min="0" oninput="applyFilters()">
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Цена до</label>
+                <input type="number" id="price-max" class="filter-input" placeholder="∞" min="0" oninput="applyFilters()">
+            </div>
+        </div>
+
+        <button class="sell-btn" onclick="goToInventory()">+ Выставить предмет (из инвентаря)</button>
+
+        <div class="market-grid" id="market-grid">
+            <div class="empty-market" id="empty-market">
+                <div class="empty-icon">🛒</div>
+                <div class="empty-text">Пока нет товаров на продаже</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">Сообщение</div>
+
+    <script src="script.js"></script>
+    <script src="market.js"></script>
+</body>
+</html>
